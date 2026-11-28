@@ -78,5 +78,21 @@
       }
     ],
     "claims": []
+  },
+  "quick-pass": {
+    "evaluation": "Chart clarity",
+    "result": "Pass",
+    "passed": true,
+    "reviewed_at": "2026-11-20T10:00:00Z",
+    "problems": [],
+    "claims": [],
+    "suggestions": [
+      {
+        "criterion_id": "requirement_2",
+        "criterion": "Labels the chart",
+        "improvement": "Spell out Q4 in the title.",
+        "benefit": "Readers see which quarter the chart covers."
+      }
+    ]
   }
 }
