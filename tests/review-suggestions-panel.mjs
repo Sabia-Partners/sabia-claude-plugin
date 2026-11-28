@@ -14,13 +14,24 @@ const { WORK_PANEL_HTML } = await import(pathToFileURL(resolve(checkout,
   "src/modules/quality/infrastructure/reporting/work-panel-html.ts")));
 const cases = JSON.parse(await readFile(new URL("./fixtures/review-suggestions.json", import.meta.url), "utf8"));
 
-for (const [name, review] of Object.entries(cases)) {
+// A completed tool result must win over an older history row for the same
+// Evaluation. Never present that row as the result of a pending review, either.
+const staleAdvice = "This advice belongs to yesterday's review.";
+const staleRow = review => ({
+  ...cases["all-pass"], evaluation: review.evaluation, reviewed_at: "2026-11-19T10:00:00Z",
+  suggestions: [{ ...cases["all-pass"].suggestions[0], improvement: staleAdvice }],
+});
+for (const [name, review] of Object.entries({ ...cases, pending: cases["all-pass"] })) {
   for (const tool of ["review_work", "get_work"]) {
+    if (name === "pending" && tool === "get_work") continue; // Readback is exercised by the finished cases.
     const answer = {
       work: { title: "Sample chart", type: "Document", sabia_url: "https://app.sabia.work/artifacts/chart" },
-      reviews: [review], history: [], people: [], changes: 0,
+      reviews: [tool === "get_work" ? review : staleRow(review)], history: [], people: [], changes: 0,
     };
-    if (tool === "review_work") answer.review = {
+    if (name === "pending") answer.review = {
+      evaluation: review.evaluation, status: "still_running", message: "Still running.",
+    };
+    else if (tool === "review_work") answer.review = {
       evaluation: review.evaluation, status: "reviewed", repeated: false,
       result: review, message: `The review finished: ${review.result}.`,
     };
@@ -47,7 +58,9 @@ for (const [name, review] of Object.entries(cases)) {
         },
       } }));
       const app = window.document.querySelector("#app");
-      assert.ok(app.textContent.includes(review.result), `${name} verdict`);
+      assert.ok(!app.textContent.includes(staleAdvice), `${name}: no stale advice`);
+      if (name === "pending") assert.match(app.textContent, /still running/i);
+      else assert.ok(app.textContent.includes(review.result), `${name} verdict`);
       const heading = [...app.querySelectorAll("button")].find(button => button.textContent === "Suggestions");
       if (name === "all-pass" || name === "mixed") {
         assert.ok(heading, `${name} Suggestions heading`);
@@ -58,6 +71,12 @@ for (const [name, review] of Object.entries(cases)) {
         const findings = app.querySelector(".findings")?.textContent ?? "";
         assert.ok(!findings.includes("Label the two peaks."));
         assert.equal(findings.includes("Add the missing citation."), name === "mixed");
+      } else if (name === "quick-pass") {
+        assert.ok(heading, "Quick pass with advice");
+        const section = heading.parentElement.textContent;
+        for (const value of ["Labels the chart", "Spell out Q4 in the title.", "Readers see which quarter the chart covers."])
+          assert.ok(section.includes(value), value);
+        assert.doesNotMatch(section, /Evidence \d|Review ledger page/i, "no invented Quick locator");
       } else {
         assert.equal(heading, undefined);
         assert.ok(!app.textContent.includes("Label the two peaks."));
