@@ -1,14 +1,20 @@
 # Sabia Cowork cloud capture
 
-An opt-in companion to the Sabia plugin, for Cowork sessions that run in Anthropic's cloud. There, the Sabia plugin's own connector hook has no key and sends nothing, so this plugin reports the same connector writes, such as a Notion page created or a HubSpot deal updated, through the Sabia connector you added in Claude.
+The optional companion records supported connector writes in Cowork cloud sessions through the Sabia account connector. That connector also lets people look up work or review a passage with capture off.
 
-## Use it
+## What the hook sends
 
-1. In Sabia, go to Settings, AI Tools, Claude Cowork, and turn on cloud capture. An owner or administrator must allow Tool details for it.
-2. Add the Sabia connector in Claude (Customize, then Connectors), named Sabia.
-3. Add this plugin to your Claude account: under Customize, then Plugins, choose Add, then Add marketplace, enter Sabia-Partners/sabia-claude-plugin, and install Sabia Cowork cloud capture from it. Installed this way it updates with the marketplace; an uploaded zip does not.
-4. In Claude, under Customize, then Connectors, open Sabia and set Cowork cloud capture (plugin only) to Always allow. If it is not listed, choose the ⋯ menu next to Disconnect, then Refresh tools list; Sabia lists it only once cloud capture is on. A hook cannot ask for approval, so until this is set Claude refuses each call and nothing reaches Sabia.
+Before enabling capture, check what the write can contain. The hook passes the tool name, **full input and full reply** to Sabia. Document text or email content in a write reaches Sabia. The service keeps identifiers such as IDs, names and links and discards the remaining content. Supported writes are matched only after success. Reads and failed operations send nothing.
 
-## Data
+## Enable or stop capture
 
-After each successful write by a connector tool Sabia supports, the hook passes the tool's name, its full input and its full reply to the Sabia connector's report_connector_result tool. A hook cannot trim a reply on the machine, so document or email text in that input or reply reaches Sabia. Sabia keeps only the identifiers of the item created or changed (ids, keys, names and links) and discards the rest, and it stores nothing when cloud capture is off or Tool details is not allowed. Reads, failed calls and tools that also perform reads are never matched. Remove this plugin to stop sending.
+1. In Sabia, go to **Settings → AI Tools → Claude Cowork** and enable cloud capture. The Organization must allow Tool details.
+2. In Claude, go to **Customize → Connectors** and add the Sabia connector under the name **Sabia**.
+3. Under **Customize → Plugins**, add the `Sabia-Partners/sabia-claude-plugin` marketplace and install **Sabia Cowork cloud capture** from it to receive marketplace updates.
+4. In the connector, set **Cowork cloud capture (plugin only)** to **Always allow**. If the tool is missing after enabling capture, refresh the tool list. Cowork cannot prompt for approval while a hook runs.
+
+Remove the companion to stop sending. Sabia stores nothing through this route while cloud capture is off or Tool details is disallowed.
+
+## Review work in Cowork
+
+A requested passage review sends the selected text, title, available source URL, and goal. Sabia saves the passage in your Organization. Ask “Show that review again” to read its original result, or “Choose suggestions” to send selected advice and an optional note to chat.

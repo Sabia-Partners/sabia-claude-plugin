@@ -83,14 +83,14 @@ describe('reporting consistency (authored traces, no host activation claims)', (
 });
 
 describe('reporting instruction contract (static only)', () => {
-  it('loads a planning trigger and preserves evidence, delegation and final reconciliation instructions', async () => {
-    const skill = (await readFile('skills/report-artifact/SKILL.md', 'utf8')).replace(/\s+/g, ' ');
-    assert(skill.includes('description: Use when planning or completing durable work'));
-    for (const clause of ['do not guarantee implicit activation', 'owns reporting by default',
-      'Immediately after each successful qualifying operation', 'Unknown accounts remain unknown',
-      'not full tool payloads', 'missing allowed successful action evidence blocks submission',
-      'When delegating, explicitly include reporting ownership', 'An unsupported delegated host remains a blocker',
-      'reconcile every successful qualifying occurrence', 'An attempt alone is not acceptance',
-      'original request and ID']) assert(skill.includes(clause), clause);
+  it('retains producing evidence, the original request and the receipt across handoffs', async () => {
+    const skill = await readFile('skills/report-artifact/SKILL.md', 'utf8');
+    assert(skill.includes('Use when planning or completing durable work'));
+    assert(skill.includes('Immediately after success'));
+    assert(skill.includes('A subsequent read cannot establish the earlier action'));
+    assert(skill.includes('name the reporting owner and require the original request and receipt or blocker'));
+    assert(skill.includes('Retain the exact submitted request and returned receipt'));
+    assert(skill.includes('Only after a confirmed missing receipt may you retry the identical request'));
+    assert(skill.includes('Reconcile each successful occurrence to its receipt or an explicit blocker'));
   });
 });

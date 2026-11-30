@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 and Cowork cloud capture 0.2.2
+
+Shortened everyday reporting instructions and fixed discovery for an unlisted Source. Added examples for checking Sabia, reading weekly work, reopening the same review, and choosing its suggestions.
+
 ## 0.8.1
 
 - **Work in any system counts.** The `report-artifact` skill asks the contract about an explicit creation or update in a system, type or action Sabia does not list, with `source_system` `other` for an unlisted system and lowercase slugs for the type and action. It follows the contract's `fallback_guidance`: a new action on a listed type, such as a pull request merge, is reported on that Artifact; anything else is sent with `artifact` null and an `artifact_hint` taken only from the tool's result, and is recorded as an Unresolved Output. Reads, searches, previews and downloads are still not reported. The skill no longer says Slack messages cannot be reported: the contract decides what Sabia accepts. `update_pending` means Sabia is mid-update: ask again later and keep the `event_id`. Gmail sends and Apollo records are listed too. The systems the skill names are examples, not the whole list; a `gh` call with nothing identifiable is no longer ruled out, only never given a guessed identity. Pairs with dashboard-langfuse#675.

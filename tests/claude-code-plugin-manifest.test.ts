@@ -73,33 +73,34 @@ describe("Sabia for Claude Code plugin manifest", () => {
     expect(connector.hooks).toEqual([{ type: "command", command: 'node "${CLAUDE_PLUGIN_ROOT}/scripts/sabia-connector-hook.mjs"', timeout: 10 }]);
   });
 
-  it("ships the reporting skill against the scoped tool names", async () => {
+  it("uses the producing Source for discovery and the returned mapping for reporting", async () => {
     const skill = await readFile(join(root, "skills/report-artifact/SKILL.md"), "utf8");
-    expect(skill).toMatch(/^---\nname: report-artifact\n/);
+    const details = await readFile(join(root, "skills/report-artifact/reporting-details.md"), "utf8");
     expect(skill).toContain("mcp__plugin_sabia_sabia-artifacts__report_artifact_v3");
-    // New reports go through the v3 contract; the database refuses new v2 reports.
-    expect(skill).toContain("First call `get_reporting_contract`");
-    expect(skill).toMatch(/Do not use\s+`report_artifact`:/);
-    expect(skill).not.toContain("schema version 2");
-    // v3 identities and actions: a review is not an update, Drive and Linear need
-    // the contract's scope_ref, and no Source is refused here: the contract decides.
-    expect(skill).toMatch(/review that printed its URL is `review`/);
-    expect(skill).toContain("exact `scope_ref`");
-    expect(skill).not.toMatch(/cannot be reported|Slack/);
-    // Named systems are hints, not the whole list, and no act is ruled out here.
-    expect(skill).toMatch(/the contract decides what Sabia\s+accepts/);
-    expect(skill).not.toMatch(/is not reportable|`apollo`, or `other`\)/);
-    // Work without a reporting definition: `other` for an unlisted system, and
-    // an unresolved fallback sends artifact null with the tool's own hint.
-    expect(skill).toMatch(/`source_system` `other`, and lowercase slugs/);
-    expect(skill).toMatch(/follow its `fallback_guidance`/);
-    expect(skill).toMatch(/Never invent an ID, URL or\s+title/);
-    expect(skill).toMatch(/`update_pending`: Sabia is mid-update/);
-    expect(skill).not.toMatch(/artifact_account_id|availability `host_local`/);
-    expect(skill).toMatch(/`source_application` is\s+`claude_code`/);
-    expect(skill).toContain("original `event_id`");
-    expect(skill).toContain("Keep every `usage` value null");
-    expect(skill).toContain("Never use Claude Code's own session id");
-    expect(skill).not.toMatch(/transcript_path|OTEL_/);
+    expect(skill).toContain("Call `get_reporting_contract` with the actual Source slug");
+    expect(skill).toContain("`report_as` to the report and `artifact_hint_system` to its fallback hint");
+    expect(details).toContain("For an unlisted Source such as `acme_notes`, look up that actual slug once");
+    expect(details).toContain("`report_as.source_system: other`");
+    expect(details).toContain("disabled, unsupported or unselected Source ends the attempt");
+    expect(details).toContain("contract's exact `scope_ref`");
+    expect(details).toContain("Missing action evidence blocks submission");
+    expect(skill).not.toContain("`source_system` `other`, and lowercase slugs");
+  });
+
+  it("packages the same workflow catalog and review instructions for Claude and Cowork", async () => {
+    const review = join(root, "skills/review-work");
+    const cowork = join(process.cwd(), "cowork-cloud/skills/review-work");
+    for (const file of ["SKILL.md", "plugin-workflows.md"]) {
+      expect(await readFile(join(review, file), "utf8")).toBe(await readFile(join(cowork, file), "utf8"));
+    }
+    const guide = await readFile(join(review, "SKILL.md"), "utf8");
+    expect(guide).toContain("[shared workflow reference](plugin-workflows.md)");
+    expect(guide).toContain("same ID");
+    expect(guide).toContain("`choose_suggestions: true`");
+    expect(guide).toContain("original run and each returned `criterion_id`");
+    const catalog = await readFile(join(review, "plugin-workflows.md"), "utf8");
+    expect(catalog).toContain("## What shipped this week?");
+    expect(catalog).toContain("## Review this PR description");
+    expect(catalog).toContain("## Recover an interrupted work report");
   });
 });
