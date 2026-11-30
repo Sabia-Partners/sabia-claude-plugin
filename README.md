@@ -12,8 +12,10 @@ work in Sabia. Creating a document and later materially editing it produces two
 Outputs linked to one Artifact. A generated response or trace alone does not
 qualify.
 
-This plugin is the Sabia connector and one skill. It ships **no hooks and no
+This plugin includes the Sabia connector and skills for reporting and reviews. It ships **no hooks and no
 local scripts**: nothing runs on your machine and nothing is read from it.
+
+[Try “Check Sabia”, “What shipped this week?” and “Review this PR description”.](SETUP.md#try-sabia)
 
 ## Quick start
 

@@ -32,7 +32,7 @@ is unavailable, record the host and missing capability.
    Compare the reply and its panel, if available, against the returned result.
    Check criterion names, improvement, benefit and only the evidence locator actually returned.
 2. In the same host ask “Show me the result of that review again.” Observe
-   `get_work` on the same work, Evaluation and review timestamp. Compare the
+   `get_work` with the returned work link and original `run_id`. Compare the
    visible suggestions with the completed result. If the initial review is still
    running, wait and read it with `get_work`. Confirm the read did not start
    another review and no older advice appeared while waiting.
@@ -52,3 +52,9 @@ MCP Apps host and prints one result per combination.
 ```sh
 node tests/review-suggestions-panel.mjs /path/to/dashboard-langfuse
 ```
+
+## Choose suggestions in the installed host
+
+1. Record the host version and the run ID. Use the panel when it can submit a user message. Open a supported native form only after choosing suggestions. Otherwise use the numbered text choices from that result. Show one presentation.
+2. Select two visible suggestions and a note. Submit, then repeat the submission. Verify the conversation receives one reply referencing the original run and criterion IDs. Skip, cancel and empty choices leave the work untouched and consume zero review units.
+3. Complete a second review of the same work. Reopen the first run by ID, verify its suggestions, and try the same request after losing Results access. Pending, filtered and empty results show only current visible advice. Required fixes remain distinct.

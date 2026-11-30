@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3 and Cowork cloud capture 0.2.2
+
+Shortened everyday reporting instructions and fixed discovery for an unlisted Source. Added examples for checking Sabia, reading weekly work, reopening the same review, and choosing its suggestions.
+
 ## 0.9.2
 
 Run requested reviews on selected text, including PR descriptions, through the hosted Sabia connector.
