@@ -1,8 +1,8 @@
 {
   "name": "sabia",
   "displayName": "Sabia",
-  "version": "0.8.1",
-  "description": "Sabia for Claude Code: use Output Reporting for completed work through Sabia's hosted MCP tools and connect native OpenTelemetry token usage, each with its own consent.",
+  "version": "0.8.2",
+  "description": "See what shipped, review a PR description, choose suggestions, and report completed work. Native usage and connector capture have separate grants.",
   "author": {
     "name": "Sabia Partners",
     "email": "hello@sabiapartners.ca",

@@ -59,6 +59,15 @@ under Settings → Connected Tools → Connect a tool → Claude Code, and add t
 to a personal cloud environment. The README's
 [Cloud sessions](README.md#cloud-sessions) section has the full steps.
 
+## Try Sabia
+
+- **Check Sabia.** Claude names the Organization, the producing host and the actions this connection allows. If a tool or field is missing, use the refresh step Claude shows and check again in a new session.
+- **What shipped this week?** Claude returns the Organization’s period totals and examples from its Artifacts.
+- **Review this PR description.** Give Claude the PR link. Sabia saves the selected description and goal. A requested review of an unconnected file can save that file as a copy. Ask “Show that review again” to reopen the original run using its existing result.
+- **Choose suggestions.** Select the advice to carry forward and add an optional note. In a text-only host, reply with the numbers and note. Ask for an edit separately.
+
+Ordinary reporting shares action metadata, title and references. A short summary uses a separate sharing grant. Users of Claude Code, Claude chat and Cowork can read completed reviews on demand. Support for waking a Claude task when a review finishes is tracked in [Claude #37](https://github.com/Sabia-Partners/sabia-claude-plugin/issues/37).
+
 ## Troubleshooting
 
 | Symptom | Fix |

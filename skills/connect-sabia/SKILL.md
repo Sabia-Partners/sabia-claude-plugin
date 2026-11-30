@@ -7,6 +7,8 @@ description: Connect, inspect, rotate, approve a capture request for, or disconn
 
 Use the bundled `scripts/sabia.mjs`; do not invent a token counter or read transcript files.
 
+Use the `review-work` skill for “Check Sabia” about work reporting, weekly work, or reviews.
+
 ## Cloud sessions
 
 In a Claude Code cloud session (claude.ai/code, `claude --cloud` or a routine,

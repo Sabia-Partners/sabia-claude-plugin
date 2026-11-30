@@ -23,6 +23,8 @@ your team's Sabia workspace in two ways, and you approve each one separately:
 With both connected, Sabia links each piece of work to the session and tokens
 that produced it.
 
+[Try “Check Sabia”, “What shipped this week?” and “Review this PR description”.](SETUP.md#try-sabia)
+
 ## Quick start
 
 ```text
