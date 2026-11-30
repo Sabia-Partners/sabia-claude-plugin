@@ -5,7 +5,7 @@
     "email": "hello@sabiapartners.ca"
   },
   "metadata": {
-    "description": "Sabia for Claude Code: completed-work reporting through Sabia's hosted connector"
+    "description": "Sabia for Claude Code. See what shipped, review work and report completed changes."
   },
   "renames": {
     "sabia-claude-code-otel": "sabia"
@@ -14,12 +14,12 @@
     {
       "name": "sabia",
       "source": "./plugins/sabia",
-      "description": "Review selected text and report completed work in Sabia. No hooks; for token usage and automatic capture, use the sabia-full marketplace on the full branch."
+      "description": "See what shipped, review a PR description, choose suggestions, and report completed work. Hook-free."
     },
     {
       "name": "sabia-cowork-cloud",
       "source": "./cowork-cloud",
-      "description": "Opt-in: report connector writes from cloud Cowork sessions through the Sabia connector."
+      "description": "Review work in Cowork. Optional cloud capture sends connector writes, including full input and reply, to Sabia."
     }
   ]
 }
