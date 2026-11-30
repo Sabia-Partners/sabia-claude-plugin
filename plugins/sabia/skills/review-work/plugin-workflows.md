@@ -6,7 +6,7 @@
 
 ## What shipped this week?
 
-- `list_work` — Pass the dates for this week in the Organization’s reporting timezone. Use the period totals and link a few representative Artifacts.
+- `list_work` — Set `period` to `this_week`. Sabia resolves the calendar week in the Organization’s reporting timezone. Give the period totals and link a few representative Artifacts.
 
 ## Review this PR description
 
