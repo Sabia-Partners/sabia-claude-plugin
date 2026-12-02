@@ -107,12 +107,15 @@ describe("Sabia for Claude Code plugin manifest", () => {
     expect(guide).toContain("same ID");
     expect(guide).toContain("use the native chooser even when a panel is available");
     expect(guide).toMatch(/foreground review.*visible suggestions.*offer them in the same interaction/);
-    expect(guide).toContain("If the installed `get_work` advertises `choose_suggestions`, call it once with the returned work link, `run_id` and `choose_suggestions: true`");
+    expect(guide).toContain("if the installed `get_work` advertises `choose_suggestions`, call it once with the returned work link, `run_id` and `choose_suggestions: true`");
     expect(guide).toContain("Stop on access refusal or unavailable choices");
     expect(guide).toContain("this exact completed run already returned visible advice");
     expect(guide).toContain("reopens that run to choose suggestions");
     expect(guide).toContain("Keep status and history reads passive");
-    expect(guide).toContain("In panel-only Claude chat or Cowork, use the panel");
+    expect(guide).toContain("In panel-only Claude chat or Cowork, omit the input and use the panel");
+    expect(guide).toContain('send `suggestion_presentation: "native"` only when the installed tool advertises that input');
+    expect(guide).toContain("first request, polls, reopens and browses with `review_work`, `review_several`, `get_work`, `list_work`, `find_work`, `review_results` and `list_evaluations`");
+    expect(guide).toContain("unmarked card with a working panel chooser, use that chooser alone");
     expect(guide).toContain("`suggestion_presentation: native`");
     expect(guide).toContain("multiple unchecked choices, an optional note and Skip");
     expect(guide).toContain("Otherwise number the visible suggestions in order");
