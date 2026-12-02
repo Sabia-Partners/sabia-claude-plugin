@@ -15,8 +15,10 @@ Use the requested level and goal. Name an Evaluation only when the person named 
 
 ## Choose suggestions
 
-Show the verdict first. In Claude Code or a host with negotiated form support, use the native chooser even when a panel is available. When a foreground review the person requested finishes with visible suggestions, call `get_work` once in the same interaction with the returned work link, `run_id` and `choose_suggestions: true`. Do the same when the person reopens that run to choose suggestions. Keep status and history reads passive. A pending review or a result with no visible suggestions offers no choices.
+Show the verdict first. When a foreground review finishes with visible suggestions, including after a requested poll, offer them in the same interaction. Do the same when the person reopens that run to choose suggestions. Keep status and history reads passive.
 
-Use one chooser. In panel-only Claude chat or Cowork, use the panel when it can send choices to chat. For a numbered fallback, list the visible suggestions in order with their benefit and available evidence. Resolve a reply such as “1 and 3, with this note” to the original run and each returned `criterion_id`. Keep required fixes separate.
+In Claude Code or when Sabia returns `suggestion_presentation: native`, use the native chooser even when a panel is available. Call `get_work` once with the returned work link, `run_id` and `choose_suggestions: true`. Use that call in a text-only host too. In panel-only Claude chat or Cowork, use the panel when it can send choices to chat.
+
+If `suggestion_choice.status` is `numbered`, use one host-native question if it supports multiple unchecked choices, an optional note and Skip. Otherwise number the visible suggestions in order. Keep each suggestion’s wording, benefit and available evidence. Resolve a reply such as “1 and 3, with this note” to the original run and each returned `criterion_id`. Keep required fixes separate.
 
 Submission sends the chosen items and optional note once. Skip, cancel and empty selections leave the review alone. Choosing costs zero review units. Edit work or mark a finding only on the person’s separate instruction.
