@@ -1,7 +1,7 @@
 {
   "name": "sabia",
   "displayName": "Sabia",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "See what shipped, review a PR description, choose suggestions, and report completed work. Native usage and connector capture have separate grants.",
   "author": {
     "name": "Sabia Partners",

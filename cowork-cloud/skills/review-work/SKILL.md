@@ -15,6 +15,8 @@ Use the requested level and goal. Name an Evaluation only when the person named 
 
 ## Choose suggestions
 
-Use one presentation for the visible optional suggestions. Keep the wording, benefit and available evidence for each option. Show required fixes separately. Use the existing panel when it can send choices to chat. Open a negotiated native form only after the person chooses to select suggestions, using `get_work` with the same work, `run_id` and `choose_suggestions: true`. In text-only sessions, number the visible suggestions and accept a reply such as “1 and 3, with this note”. Resolve numbers to the original run and each returned `criterion_id`. A newer run has its own choices.
+Show the verdict first. In Claude Code or a host with negotiated form support, use the native chooser even when a panel is available. When a foreground review the person requested finishes with visible suggestions, call `get_work` once in the same interaction with the returned work link, `run_id` and `choose_suggestions: true`. Do the same when the person reopens that run to choose suggestions. Keep status and history reads passive. A pending review or a result with no visible suggestions offers no choices.
 
-The host’s submitted response communicates the selected items and optional note once. Draft choices remain private until submission. Skip, cancel, and empty input leave the verdict alone. Selection uses zero additional review units. Applying an edit requires the person’s instruction.
+Use one chooser. In panel-only Claude chat or Cowork, use the panel when it can send choices to chat. For a numbered fallback, list the visible suggestions in order with their benefit and available evidence. Resolve a reply such as “1 and 3, with this note” to the original run and each returned `criterion_id`. Keep required fixes separate.
+
+Submission sends the chosen items and optional note once. Skip, cancel and empty selections leave the review alone. Choosing costs zero review units. Edit work or mark a finding only on the person’s separate instruction.
