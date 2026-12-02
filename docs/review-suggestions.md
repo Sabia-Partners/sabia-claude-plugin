@@ -55,6 +55,6 @@ node tests/review-suggestions-panel.mjs /path/to/dashboard-langfuse
 
 ## Choose suggestions in the installed host
 
-1. Record the host version and the run ID. Use the panel when it can submit a user message. Open a supported native form only after choosing suggestions. Otherwise use the numbered text choices from that result. Show one presentation.
+1. Record the host version, work link and run ID. On a foreground review in Claude Code or a host with negotiated form support, verify the verdict appears first and one exact-run chooser read opens the native form without another user request. Reopen that run to choose suggestions and check the same sequence. Keep ordinary status and history reads passive. Use the panel in panel-only Claude chat or Cowork and numbered choices on text fallback.
 2. Select two visible suggestions and a note. Submit, then repeat the submission. Verify the conversation receives one reply referencing the original run and criterion IDs. Skip, cancel and empty choices leave the work untouched and consume zero review units.
 3. Complete a second review of the same work. Reopen the first run by ID, verify its suggestions, and try the same request after losing Results access. Pending, filtered and empty results show only current visible advice. Required fixes remain distinct.

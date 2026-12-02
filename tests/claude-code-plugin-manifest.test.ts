@@ -105,7 +105,12 @@ describe("Sabia for Claude Code plugin manifest", () => {
     const guide = await readFile(join(review, "SKILL.md"), "utf8");
     expect(guide).toContain("[shared workflow reference](plugin-workflows.md)");
     expect(guide).toContain("same ID");
-    expect(guide).toContain("`choose_suggestions: true`");
+    expect(guide).toContain("use the native chooser even when a panel is available");
+    expect(guide).toMatch(/foreground review.*visible suggestions, call `get_work` once in the same interaction.*returned work link, `run_id` and `choose_suggestions: true`/);
+    expect(guide).toContain("reopens that run to choose suggestions");
+    expect(guide).toContain("Keep status and history reads passive");
+    expect(guide).toContain("In panel-only Claude chat or Cowork, use the panel");
+    expect(guide).toContain("For a numbered fallback");
     expect(guide).toContain("original run and each returned `criterion_id`");
     const catalog = await readFile(join(review, "plugin-workflows.md"), "utf8");
     expect(catalog).toContain("## What shipped this week?");

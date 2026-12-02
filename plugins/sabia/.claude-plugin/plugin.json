@@ -1,7 +1,7 @@
 {
   "name": "sabia",
   "displayName": "Sabia",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "See what shipped, review a PR description, choose suggestions, and report completed work. Hook-free.",
   "author": {
     "name": "Sabia Partners",
