@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.4 and Cowork cloud capture 0.2.3
+
+Claude Code shows the verdict and opens the native suggestion chooser on a requested review. Reopened choices use the original run. Status and history reads stay passive.
+
 ## 0.9.3 and Cowork cloud capture 0.2.2
 
 Shortened everyday reporting instructions and fixed discovery for an unlisted Source. Added examples for checking Sabia, reading weekly work, reopening the same review, and choosing its suggestions.

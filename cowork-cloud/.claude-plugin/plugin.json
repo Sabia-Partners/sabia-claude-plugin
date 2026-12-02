@@ -1,7 +1,7 @@
 {
   "name": "sabia-cowork-cloud",
   "displayName": "Sabia Cowork cloud capture",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Review work and choose suggestions through Sabia. Optional Cowork capture sends a supported connector write’s full input and reply. Sabia keeps its identifiers. Enable cloud capture in Sabia before installing this companion.",
   "author": {
     "name": "Sabia Partners",
