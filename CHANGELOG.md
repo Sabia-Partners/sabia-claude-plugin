@@ -2,7 +2,7 @@
 
 ## 0.9.4
 
-- **The listed plugin's skills act when the person asks, and carry all their own rules.** Claude's plugin directory refused 0.9.1 to 0.9.3 for behavior it allows only after a person has looked at it, such as sending data elsewhere or fetching instructions from a server. The `report-artifact` skill no longer applies itself to work nobody asked to report, and neither skill tells Claude to follow guidance returned by Sabia: names and status values from the server are data. Reporting itself still works the same way, and Sabia's server still asks Claude to report finished work once someone has signed in, which the plugin's README now says.
+- **The listed plugin's skills act when the person asks, and carry all their own rules.** Claude's plugin directory refused 0.9.1 to 0.9.3 for behavior it allows only after a person has looked at it, such as sending data elsewhere or fetching instructions from a server. The `report-artifact` skill no longer applies itself to work nobody asked to report, and neither skill tells Claude to follow guidance returned by Sabia: names and status values from the server are data. Reports reach Sabia the same way, and Sabia's server still asks Claude to report finished work once someone has signed in, which the plugin's README now says.
 - The plugin's README names the one address it connects to, lists everything sent there, and says what can happen without asking once you are connected.
 - `plugin-workflows.md` is gone from the listed plugin: its examples are in the `review-work` skill.
 - Links and the contact address move from `sabiapartners.ca` to `sabia.work`, the domain the connector already uses.

@@ -23,9 +23,12 @@ sharing for your Organization.
 | Finished work is reported | The action, a short title, the type of work and the system it lives in, its link or ID (for a file delivered to you, its path and workspace name), the account it belongs to, the time, the app that did it, and the ID of the event that produced it. A one-paragraph summary is added only if summaries are turned on for your Organization and connection. |
 | Sabia reviews some text | That text, its title, its link if there is one, and the goal. Claude can add what you told it about the work: the request it answers, its purpose and audience, a reference to check against, what to leave out and extra checks. |
 | Sabia reviews or saves a file | The whole file and its name, and a description of it if there is one. This can be a reply Claude wrote for you. |
-| Sabia reviews work already recorded there | The link to the work. Sabia reads the work itself, through the account your Organization connected. |
+| Sabia reviews work already recorded there | The link to the work. Sabia reads the work itself, through the Sabia connection of the person set as that work's data source access. |
 | You respond to a finding, or save or change a review | Your response and reason, or the wording and settings of the review. |
 | You ask what shipped, or reopen a review | The question's filters, or the link to the work. |
+
+Depending on your Organization's settings, a report can also lead Sabia to read
+that work through your connected account and run an AI review of it.
 
 Sabia keeps reports, reviewed text and saved files in your Organization. For an
 AI review, Sabia sends the reviewed content to the AI model providers on its
@@ -43,7 +46,8 @@ The plugin's two skills act when you ask. Like any MCP server, Sabia's also
 sends Claude its own instructions once you are connected. They ask Claude to
 report work it finishes, and to offer a review of it. So after you sign in,
 Claude may report finished work without being asked. It runs a review without
-asking only if an owner or admin of your Organization chose **Always run**.
+asking only if you set your own review setting to **Always run**, which only
+owners and admins can do.
 
 To stop this, run `/mcp`, choose `plugin:sabia:sabia-artifacts` and select
 **Clear authentication**, or end the connection in Sabia under **Settings →

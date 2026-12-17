@@ -28,7 +28,7 @@ Call `list_work` with `period: this_week`. Give the totals and link a few exampl
    - a new `request_id`.
 4. Show the verdict. If the response is lost, send the same request again with the same `request_id`, so it isn't reviewed twice.
 
-For work already in Sabia, send its Sabia link as `work` in place of `selected_text`. Sabia then reads the work itself, through the account your Organization connected. Name an Evaluation only if the person did.
+For work already in Sabia, send its Sabia link as `work` in place of `selected_text`. Sabia then reads the work itself, through the Sabia connection of the person set as that work's data source access. Name an Evaluation only if the person did.
 
 To review a whole file, name the file and say that Sabia will save a copy. Once the person agrees, call `save_file` with that file, then `review_work` with the link it returns.
 

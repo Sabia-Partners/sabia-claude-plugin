@@ -10,15 +10,15 @@ Use the identity the finished work returned:
 - Google Drive: the returned file ID or URL, with its `scope_ref`.
 - Linear: the returned issue identifier or URL, with its `scope_ref`.
 
-A `scope_ref` names the account the work belongs to. Send one only when the finished work itself shows which account was used. One available account doesn't prove it. Without it, send `artifact: null`. For Google Drive, also put the file ID or URL in `artifact_hint`. For Linear, send no hint.
+A `scope_ref` names the account the work belongs to. Send one only when the finished work itself shows which account was used. One available account doesn't prove it. Without it, send `artifact: null`. For Google Drive, also put the file ID or URL in `artifact_hint`. For any other listed system, send no hint.
 
-## Systems Sabia doesn't list
+## Work Sabia doesn't list
 
-Look up the system once by its own lowercase name, such as `acme_notes`. When the lookup is `available`:
+Look up an unlisted system once by its own lowercase name, such as `acme_notes`. When the lookup is `available` and the system is unlisted, or the lookup says `fallback: unresolved`:
 
-- Use the names in `report_as`. Its `source_system` is usually `other`.
+- Use the names in `report_as`, if there are any. For an unlisted system, its `source_system` is usually `other`.
 - Send `artifact: null`, even when the work has a link.
-- Put the lookup's `artifact_hint_system` in `artifact_hint.system`, and what the finished work returned in `artifact_hint.object_id`, `artifact_hint.url` and `artifact_hint.title`.
+- Put the lookup's `artifact_hint_system`, if there is one, in `artifact_hint.system`, and what the finished work returned in `artifact_hint.object_id`, `artifact_hint.url` and `artifact_hint.title`.
 
 If the lookup refuses the system, stop. Don't report it under another system's name.
 

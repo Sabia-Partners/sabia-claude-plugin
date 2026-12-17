@@ -92,7 +92,7 @@ describe("Sabia for Claude Code plugin manifest", () => {
     expect(details).toContain("such as `acme_notes`");
     expect(skill).toContain("If the lookup has `report_as`, use its three names");
     // An unlisted system is refused with any artifact, and its name belongs in the hint's system field.
-    expect(details).toContain("`artifact_hint_system` in `artifact_hint.system`");
+    expect(details).toContain("`artifact_hint_system`, if there is one, in `artifact_hint.system`");
     expect(details).toContain("Send `artifact: null`, even when the work has a link");
     expect(details).toContain("Don't report it under another system's name");
     expect(details).toContain("Send one only when the finished work itself shows which account was used");
@@ -126,6 +126,8 @@ describe("Sabia for Claude Code plugin manifest", () => {
     }
     // The server's own instructions still ask for reports after sign-in.
     expect(readme).toContain("Claude may report finished work without being asked");
+    // Always run is each person's own setting, not one an admin makes for everyone.
+    expect(readme).toContain("only if you set your own review setting to **Always run**");
   });
 
   it("keeps reviews on request, retries safe and suggestions tied to their run", async () => {
