@@ -83,14 +83,13 @@ describe('reporting consistency (authored traces, no host activation claims)', (
 });
 
 describe('reporting instruction contract (static only)', () => {
-  it('retains producing evidence, the original request and the receipt across handoffs', async () => {
+  it('keeps one event ID per occurrence and replays only the identical report', async () => {
     const skill = await readFile('plugins/sabia/skills/report-artifact/SKILL.md', 'utf8');
-    assert(skill.includes('Use when planning or completing durable work'));
-    assert(skill.includes('Immediately after success'));
-    assert(skill.includes('A subsequent read cannot establish the earlier action'));
-    assert(skill.includes('name the reporting owner and require the original request and receipt or blocker'));
-    assert(skill.includes('Retain the exact submitted request and returned receipt'));
-    assert(skill.includes('Only after a confirmed missing receipt may you retry the identical request'));
-    assert(skill.includes('Reconcile each successful occurrence to its receipt or an explicit blocker'));
+    const details = await readFile('plugins/sabia/skills/report-artifact/reporting-details.md', 'utf8');
+    assert(skill.includes('Use one `event_id` for each piece of work'));
+    assert(skill.includes('Use only links and IDs that the finished work returned'));
+    assert(details.includes('Call `get_artifact_report` with the same `event_id`'));
+    assert(details.includes('send the identical report once more with the same `event_id`'));
+    assert(details.includes('Never repeat the finished work to get a report through'));
   });
 });

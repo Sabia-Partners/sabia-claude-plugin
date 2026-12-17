@@ -1,23 +1,43 @@
 # Reporting details
 
-## Resolve the action and identity
+## Names and identity
 
-Use the operation's provider-native names in `get_reporting_contract`. For a GitHub issue creation use `github`, `issue`, `create`. A review or comment has its own action on the same Artifact. For a push, use the confirmed remote commit SHA. A file delivered to the user may qualify on `host`. An in-progress working-tree edit qualifies when the requested work is durably delivered.
+Look up the provider's own names. For a new GitHub issue, use `github`, `issue` and `create`. For a push, use the remote commit SHA. A file delivered to the person has the source `host`.
 
-For an unlisted Source such as `acme_notes`, look up that actual slug once. An available response may return `report_as.source_system: other` and `artifact_hint_system: Acme Notes`. Use those values in the report and its hint. Follow the returned fallback guidance. A denied, disabled, unsupported or unselected Source ends the attempt.
+Use the identity the finished work returned:
 
-Use only the operation’s real identity. A GitHub review or comment uses the issue or PR’s own URL. Drive uses the returned file ID or URL. Linear uses the returned issue identifier or URL and, for a comment, its ID. Use the contract's exact `scope_ref` only for the account established by that operation. A single available scope does not prove which account produced the work. When the contract permits unresolved work, send `artifact: null` with only its permitted hints. Missing action evidence blocks submission even for an unresolved Artifact.
+- GitHub: the URL of the issue or pull request. A review or comment uses that URL too, with its own action.
+- Google Drive: the returned file ID or URL.
+- Linear: the returned issue identifier or URL.
 
-## Share metadata and optional summaries
+Send a `scope_ref` only when the finished work itself shows which account it belongs to. One available account doesn't prove that it was the one used.
 
-Send the discovered contract version and configuration revision, the actual action and target, and the allowed evidence from the successful operation. Keep every `usage` value and `usage_reference` null. The connector owns the Organization, reporter and collection method. Summaries are optional. Include at most 500 Unicode code points of plain text about the completed action only when the current contract returns `summary_reporting.state: enabled` for this Organization and producing application, and both the callable and discovered schemas accept the summary. Leave the field absent otherwise. Keep source content, prompts, credentials, tool payloads and summary prose out of caches or diagnostics.
+## Systems Sabia doesn't list
 
-The local plugin uses the bundled Sabia server after sign-in through `/mcp`. Claude Code cloud uses the connected Sabia account connector in Customize → Connectors. Claude chat uses `claude` and Cowork uses `cowork` when the account connector authorizes the actual host. If access is missing or changed, follow the current connection instructions for that host.
+Look up the system once by its own lowercase name, such as `acme_notes`. When the lookup is `available`, it can include two values to copy into the report:
 
-## Recover one occurrence
+- `report_as.source_system`, usually `other`, goes in `source_system`.
+- `artifact_hint_system`, the system's display name, goes in `artifact_hint`.
 
-Hold the owner, producing host, route, exact account if known, returned identity, mutation evidence and event ID in the current task. After submission keep the exact payload and receipt. A delegated worker returns that record; transfer ownership only when the receiving agent can use the original route and evidence. Unavailable tools or evidence leave an explicit blocker. A successful action on a different target has its own event ID.
+With no link or ID to identify the work, send `artifact: null` and an `artifact_hint` holding only what the finished work returned. If the lookup refuses the system, stop. Don't report it under another system's name.
 
-After a dropped response, use `get_artifact_report` with the original event ID. A found receipt completes recovery, including a receipt for an older accepted report. Following a confirmed not-found result, replay the exact original request at most once. For `update_pending`, defer until the server is ready and retain the original event ID. For an explicitly unaccepted configuration or schema change, refresh discovery once and correct only what the new contract requires. An `EVENT_CONFLICT` keeps its original ID pending resolution. Honor `Retry-After` and defer longer waits. A failed or uncertain report leaves the completed user work intact.
+## Summaries
 
-Use an explicitly supplied authorized session handle. Without one, `get_reporting_context` leaves the session unassociated. If the person explicitly starts a Sabia work session, call `begin_reporting_session` once and retain its request ID and handle. Never substitute a Claude session ID, MCP connection, or most recent chat. Leave `interaction_handle` null. Separately authorized native usage and receipt association use their own telemetry route on the complete plugin.
+Add a summary only when the lookup shows `summary_reporting.state: enabled`. Write one plain paragraph of at most 500 characters on what was done. Otherwise leave the field out.
+
+## Fixed values
+
+Keep every `usage` value, `usage_reference` and `interaction_handle` null.
+
+## When a response is lost
+
+1. Call `get_artifact_report` with the same `event_id`.
+2. If Sabia has the report, it is finished.
+3. If Sabia doesn't have it, send the identical report once more with the same `event_id`.
+4. If that fails, tell the person it couldn't be confirmed. Never repeat the finished work to get a report through.
+
+If Sabia answers `update_pending`, it is being updated. Tell the person and try later with the same `event_id`.
+
+## Connection
+
+In Claude Code on a computer, the person signs in through `/mcp`, under `plugin:sabia:sabia-artifacts`. Sign-in is OAuth in their browser, where they choose the Organization and approve sharing. They can end the connection in Sabia at any time.

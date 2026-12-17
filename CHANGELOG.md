@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.4
+
+- **The listed plugin's skills act when the person asks, and carry all their own rules.** Claude's plugin directory refused 0.9.1 to 0.9.3 for behavior it allows only after a person has looked at it, such as sending data elsewhere or fetching instructions from a server. The `report-artifact` skill no longer applies itself to work nobody asked to report, and neither skill tells Claude to follow guidance returned by Sabia: names and status values from the server are data. Reporting itself still works the same way, and Sabia's server still asks Claude to report finished work once someone has signed in, which the plugin's README now says.
+- The plugin's README names the one address it connects to and lists everything sent there.
+- The icon moves to `.claude-plugin/icon.png`, where the directory looks for it.
+- `sabia-cowork-cloud` and the complete plugin on the `full` branch are unchanged.
+
 ## 0.9.3 and Cowork cloud capture 0.2.2
 
 Shortened everyday reporting instructions and fixed discovery for an unlisted Source. Added examples for checking Sabia, reading weekly work, reopening the same review, and choosing its suggestions.

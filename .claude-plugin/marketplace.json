@@ -14,7 +14,7 @@
     {
       "name": "sabia",
       "source": "./plugins/sabia",
-      "description": "See what shipped, review a PR description, choose suggestions, and report completed work. Hook-free."
+      "description": "Record finished work in your team's Sabia workspace, see what shipped, and ask Sabia to review a piece of work. No hooks or scripts."
     },
     {
       "name": "sabia-cowork-cloud",

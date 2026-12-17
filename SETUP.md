@@ -19,9 +19,10 @@ token usage and automatic capture, see [The complete plugin](#the-complete-plugi
    sharing.
 
 Access tokens last an hour and refresh on their own until you revoke the
-connection in Sabia → Settings → Members → Details → Output Reporting. From then on, Claude
-reports qualifying completed work, such as a created pull request or a revised
-document, through the `report-artifact` skill.
+connection in Sabia → Settings → Members → Details → Output Reporting. From then on, ask
+Claude to report work, such as a created pull request or a revised document, and the
+`report-artifact` skill does it. Sabia's server also asks Claude to report work it
+finishes, so Claude may do it without being asked. Disconnect the server in `/mcp` to stop that.
 
 ## Try Sabia
 

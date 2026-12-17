@@ -64,7 +64,9 @@ Revoking the device in Sabia makes Sabia refuse whatever is still sent.
 ## What leaves your machine
 
 Nothing is sent until you sign in through `/mcp`. After that, Claude sends
-Sabia what it reports through the connector's tools, and only that.
+Sabia what it reports through the connector's tools, and only that. The plugin's
+skills act when you ask. Sabia's server also asks Claude to report work it
+finishes, so Claude may report without being asked once you are connected.
 
 | Action | Data sent to Sabia |
 | --- | --- |
@@ -81,7 +83,8 @@ keeps and for how long.
 | Piece | What it does |
 | --- | --- |
 | [`plugins/sabia/.mcp.json`](plugins/sabia/.mcp.json) | Bundles Sabia's hosted MCP server as `sabia-artifacts`. It is HTTP with OAuth, and nothing runs locally. |
-| [`plugins/sabia/skills/report-artifact`](plugins/sabia/skills/report-artifact/SKILL.md) | Tells Claude when a completed create, update, send, publish or deliver is worth reporting, and how to report it. |
+| [`plugins/sabia/skills/report-artifact`](plugins/sabia/skills/report-artifact/SKILL.md) | Records finished work in Sabia when you ask, and says what a report may contain. |
+| [`plugins/sabia/skills/review-work`](plugins/sabia/skills/review-work/SKILL.md) | Checks the connection, lists recent work and runs the reviews you ask for. |
 | [`cowork-cloud/`](cowork-cloud/README.md) | A separate, opt-in plugin for Cowork in the cloud (below). It is not part of `sabia`. |
 | [`scripts/cowork-hook-matcher.mjs`](scripts/cowork-hook-matcher.mjs) | A maintainer tool, never run by the plugin: builds the `sabia-cowork-cloud` hook's matcher from `contracts/connector-hook/cowork-mutations.json`; `--write` updates `cowork-cloud/hooks/hooks.json`. |
 
@@ -190,7 +193,9 @@ server's URL makes every user sign in again.
 
 The listed plugin is the `plugins/sabia` folder, and that folder is what Claude's plugin
 directory reads. Keep only Markdown, JSON, the license and the icon in it: the directory refuses
-scripts, tests and package files from organizations it has not verified.
+scripts, tests and package files from organizations it has not verified. Its skills must act on the
+person's request and carry their own rules: the directory bars skills that call an outside service
+unasked or follow instructions a server returns.
 
 To release, raise the version in `plugins/sabia/.claude-plugin/plugin.json` and
 `package.json`, then tag `vX.Y.Z`. The release workflow runs the checks and

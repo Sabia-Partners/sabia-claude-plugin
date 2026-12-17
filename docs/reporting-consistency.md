@@ -1,5 +1,11 @@
 # Reporting consistency validation
 
+From 0.9.4 the listed plugin's `report-artifact` skill applies when the person asks
+for a report. Claude's plugin directory does not accept a skill that applies itself.
+Unasked reporting in a listed install comes from the Sabia server's own MCP
+instructions. The checkpoint behavior below describes the complete plugin on the
+`full` branch, and the trace checks still hold for any report.
+
 The reporting skill now applies during planning as well as after completed work.
 Once activated, the producing agent owns the reporting checkpoint, retains actual
 mutation metadata immediately in the current task, and reconciles each completed
@@ -63,4 +69,4 @@ In each available host record version, connection, role, relevant workspace cont
 
 Claude notification support depends on a production subscription mechanism and a verified wake for that host. A gated Channels preview operates on a running Claude Code session under a different protocol. Cowork scheduling is time-based. Record the subscription, one visible wake for the selected Evaluation, exact-run read, nonmatch, cancellation, and revoked access before advertising delivery on a Claude host. [Claude Events ticket](https://github.com/Sabia-Partners/sabia-claude-plugin/issues/37) · [Claude Code Channels](https://code.claude.com/docs/en/channels)
 
-The on-demand tool examples in `plugins/sabia/skills/review-work/plugin-workflows.md` and `cowork-cloud/skills/review-work/plugin-workflows.md` come from one [server catalog](https://github.com/Sabia-Partners/dashboard-langfuse/blob/main/contracts/assistant-tools/plugin-workflows.json). When updating them, run `node scripts/plugin-workflows.mjs` in the server checkout and copy its output to both paths. The package test verifies the installed copies match.
+The on-demand tool examples in `cowork-cloud/skills/review-work/plugin-workflows.md` come from one [server catalog](https://github.com/Sabia-Partners/dashboard-langfuse/blob/main/contracts/assistant-tools/plugin-workflows.json). When updating them, run `node scripts/plugin-workflows.mjs` in the server checkout and copy its output there. The listed plugin carries its own short version in `plugins/sabia/skills/review-work/SKILL.md`.
