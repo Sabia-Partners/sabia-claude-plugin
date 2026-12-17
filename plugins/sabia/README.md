@@ -4,7 +4,7 @@ Record finished work in your team's Sabia workspace, see what your team shipped,
 and have Sabia review a piece of work, all from Claude Code.
 
 The plugin is two skills and one connection. It has no hooks, scripts or
-packages, and it runs nothing on your machine.
+packages, and it runs no code on your machine.
 
 | Piece | What it does |
 | --- | --- |
@@ -15,25 +15,39 @@ packages, and it runs nothing on your machine.
 ## What is sent, and where
 
 `app.sabia.work`, run by Sabia Partners, is the only place the plugin connects
-to. Nothing is sent until you sign in through `/mcp` and approve sharing for
-your Organization.
+to. None of your work is sent until you sign in through `/mcp` and approve
+sharing for your Organization.
 
 | When | What is sent |
 | --- | --- |
-| Finished work is reported | The action, a short title, the type of work, its link or ID, and the ID of the event that produced it. A one-paragraph summary is added only if summaries are turned on for your Organization and connection. |
-| You ask for a review of some text | That text, its title, its link if there is one, and your goal for the review. |
-| You ask for a review of a file, or to save one | That file and its name. |
+| Finished work is reported | The action, a short title, the type of work and the system it lives in, its link or ID (for a file delivered to you, its path and workspace name), the account it belongs to, the time, the app that did it, and the ID of the event that produced it. A one-paragraph summary is added only if summaries are turned on for your Organization and connection. |
+| Sabia reviews some text | That text, its title, its link if there is one, and the goal. Claude can add what you told it about the work: the request it answers, its purpose and audience, a reference to check against, what to leave out and extra checks. |
+| Sabia reviews or saves a file | The whole file and its name, and a description of it if there is one. This can be a reply Claude wrote for you. |
+| Sabia reviews work already recorded there | The link to the work. Sabia reads the work itself, through the account your Organization connected. |
+| You respond to a finding, or save or change a review | Your response and reason, or the wording and settings of the review. |
 | You ask what shipped, or reopen a review | The question's filters, or the link to the work. |
 
-Reports never include file contents, prompts, transcripts or credentials. Sabia
-keeps reports, reviewed text and saved files in your Organization. The
-[privacy notice](https://app.sabia.work/privacy/claude-code) says for how long.
+Sabia keeps reports, reviewed text and saved files in your Organization. For an
+AI review, Sabia sends the reviewed content to the AI model providers on its
+[subprocessors](https://app.sabia.work/subprocessors) page. The
+[privacy notice](https://app.sabia.work/privacy/claude-code) covers what is kept
+and for how long.
 
-**Reports after you sign in.** The two skills act when you ask. Sabia's server
-also sends Claude its own short description of its tools, as every MCP server
-can. That description asks Claude to report work it finishes, so Claude may
-report without being asked once you are connected. To stop that, disconnect the
-server in `/mcp` or end the connection in Sabia.
+The skill tells Claude to leave file contents, prompts, transcripts and
+credentials out of reports. Titles and links can still be sensitive, so check
+them as you would a commit message.
+
+## What can happen without asking
+
+The plugin's two skills act when you ask. Like any MCP server, Sabia's also
+sends Claude its own instructions once you are connected. They ask Claude to
+report work it finishes, and to offer a review of it. So after you sign in,
+Claude may report finished work without being asked. It runs a review without
+asking only if an owner or admin of your Organization chose **Always run**.
+
+To stop this, run `/mcp`, choose `plugin:sabia:sabia-artifacts` and select
+**Clear authentication**, or end the connection in Sabia under **Settings →
+Connections → AI Tools**.
 
 ## Use it
 
@@ -45,9 +59,9 @@ Try:
 
 - **Check Sabia**
 - **What shipped this week?**
-- **Review this PR description**, with a link to the pull request
+- **Ask Sabia to review this PR description**, with a link to the pull request
 - **Report that pull request to Sabia**
 
-Support: [sabiapartners.ca/contact](https://sabiapartners.ca/contact). Source and
+Support: [sabia.work/contact](https://sabia.work/contact). Source and
 setup: [github.com/Sabia-Partners/sabia-claude-plugin](https://github.com/Sabia-Partners/sabia-claude-plugin).
 Released under the MIT license.

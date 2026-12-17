@@ -28,14 +28,14 @@ describe("Sabia for Claude Code plugin manifest", () => {
   it("carries the directory listing fields, on https and with a real icon", async () => {
     const plugin = await json(".claude-plugin/plugin.json");
     for (const field of listingUrls) expect(new URL(plugin[field]).protocol).toBe("https:");
-    expect(plugin.author.email).toBe("hello@sabiapartners.ca");
+    expect(plugin.author.email).toBe("hello@sabia.work");
     // The directory looks for the icon here and flags any other place.
     expect(plugin.icon).toBe("./.claude-plugin/icon.png");
     const icon = await readFile(join(root, plugin.icon));
     expect(icon.subarray(1, 4).toString("ascii")).toBe("PNG");
   });
 
-  it("reports through the hosted HTTP server with a pre-registered public client", async () => {
+  it("reports through the hosted HTTP server without a pinned client", async () => {
     const mcp = await json(".mcp.json");
     const server = mcp.mcpServers["sabia-artifacts"];
     expect(Object.keys(mcp.mcpServers)).toEqual(["sabia-artifacts"]);
@@ -88,15 +88,18 @@ describe("Sabia for Claude Code plugin manifest", () => {
     const details = await readFile(join(root, "skills/report-artifact/reporting-details.md"), "utf8");
     expect(skill).toContain("Call `get_reporting_contract`");
     expect(skill).toContain("Call `report_artifact_v3`");
-    expect(skill).toContain("anything but `available`");
+    expect(skill).toContain("If its `status` isn't `available`");
     expect(details).toContain("such as `acme_notes`");
-    expect(details).toContain("`report_as.source_system`");
-    expect(details).toContain("`artifact_hint_system`");
+    expect(skill).toContain("If the lookup has `report_as`, use its three names");
+    // An unlisted system is refused with any artifact, and its name belongs in the hint's system field.
+    expect(details).toContain("`artifact_hint_system` in `artifact_hint.system`");
+    expect(details).toContain("Send `artifact: null`, even when the work has a link");
     expect(details).toContain("Don't report it under another system's name");
-    expect(details).toContain("`scope_ref` only when the finished work itself shows");
+    expect(details).toContain("Send one only when the finished work itself shows which account was used");
+    expect(details).toContain("A Claude session ID is not a `session_handle`");
   });
 
-  it("acts on the person's request and never on instructions from a server", async () => {
+  it("keeps out the wording that applied skills unasked or followed server guidance", async () => {
     // The directory refused 0.9.1 to 0.9.3 for behavior it allows only after a
     // person has looked at it. Its policy bars skills that make Claude call an
     // outside service unasked (2.D) or follow instructions fetched from one (2.F).
@@ -118,14 +121,20 @@ describe("Sabia for Claude Code plugin manifest", () => {
     expect(readme).toContain(url);
     expect(readme).toContain("the only place the plugin connects");
     expect(readme).toContain((await json(".claude-plugin/plugin.json")).privacyPolicyUrl);
+    for (const sent of ["its path and workspace name", "A one-paragraph summary", "its purpose and audience", "The whole file and its name", "Your response and reason", "AI model providers"]) {
+      expect(readme.replace(/\s+/g, " "), sent).toContain(sent);
+    }
     // The server's own instructions still ask for reports after sign-in.
-    expect(readme).toContain("may\nreport without being asked");
+    expect(readme).toContain("Claude may report finished work without being asked");
   });
 
   it("keeps reviews on request, retries safe and suggestions tied to their run", async () => {
     const guide = await readFile(join(root, "skills/review-work/SKILL.md"), "utf8");
     expect(guide).toContain("Say what will be sent before sending it");
     expect(guide).toContain("same `request_id`");
+    // selected_text is an object; review_work has no top-level title, part or source_application.
+    expect(guide).toContain("`selected_text`, holding the exact `text`, its `title`, `part: pr_description`");
+    expect(guide).toContain("If the person didn't name Sabia");
     expect(guide).toContain("`period: this_week`");
     expect(guide).toContain("`choose_suggestions: true`");
   });

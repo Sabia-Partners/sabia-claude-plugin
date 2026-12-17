@@ -4,7 +4,8 @@ From 0.9.4 the listed plugin's `report-artifact` skill applies when the person a
 for a report. Claude's plugin directory does not accept a skill that applies itself.
 Unasked reporting in a listed install comes from the Sabia server's own MCP
 instructions. The checkpoint behavior below describes the complete plugin on the
-`full` branch, and the trace checks still hold for any report.
+`full` branch, and so do the host checks that expect a report nobody asked for. The
+trace checks still hold for any report.
 
 The reporting skill now applies during planning as well as after completed work.
 Once activated, the producing agent owns the reporting checkpoint, retains actual

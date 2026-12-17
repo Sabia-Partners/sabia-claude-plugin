@@ -19,16 +19,17 @@ token usage and automatic capture, see [The complete plugin](#the-complete-plugi
    sharing.
 
 Access tokens last an hour and refresh on their own until you revoke the
-connection in Sabia → Settings → Members → Details → Output Reporting. From then on, ask
+connection in Sabia under **Settings → Connections → AI Tools**. From then on, ask
 Claude to report work, such as a created pull request or a revised document, and the
 `report-artifact` skill does it. Sabia's server also asks Claude to report work it
-finishes, so Claude may do it without being asked. Disconnect the server in `/mcp` to stop that.
+finishes, so Claude may do it without being asked. To stop that, run `/mcp`, choose the
+server and select **Clear authentication**.
 
 ## Try Sabia
 
-- **Check Sabia.** Claude names the Organization, the producing host and the actions this connection allows. If a tool or field is missing, use the refresh step Claude shows and check again in a new session.
+- **Check Sabia.** Claude names the Organization, the producing host and the actions this connection allows. If a tool is missing, reconnect the server in `/mcp` and check again in a new session.
 - **What shipped this week?** Claude returns the Organization’s period totals and examples from its Artifacts.
-- **Review this PR description.** Give Claude the PR link. Sabia saves the selected description and goal. A requested review of an unconnected file can save that file as a copy. Ask “Show that review again” to reopen the original run using its existing result.
+- **Ask Sabia to review this PR description.** Give Claude the PR link. Sabia saves the selected description and goal. A requested review of an unconnected file can save that file as a copy. Ask “Show that review again” to reopen the original run using its existing result.
 - **Choose suggestions.** Select the advice to carry forward and add an optional note. In a text-only host, reply with the numbers and note. Ask for an edit separately.
 
 Ordinary reporting shares action metadata, title and references. A short summary uses a separate sharing grant. Users of Claude Code, Claude chat and Cowork can read completed reviews on demand. Support for waking a Claude task when a review finishes is tracked in [Claude #37](https://github.com/Sabia-Partners/sabia-claude-plugin/issues/37).
@@ -71,4 +72,4 @@ covers connecting native usage.
 | The Sabia connector answers `DISALLOWED_SOURCE` from Claude Code | It was connected before it covered Claude Code. Disconnect it in Claude's connector settings and connect again. |
 | After updating to 0.9.0, grant changes don't apply or reports aren't linked to sessions | 0.9.0 removed the grant sync, report binding and connector capture from `sabia@sabia`. Token counts, and tool output if that grant is on, keep sending. Install the complete plugin (above) to get the rest back, or to disconnect and stop the export. |
 
-Questions: [hello@sabiapartners.ca](mailto:hello@sabiapartners.ca) or [sabiapartners.ca/contact](https://sabiapartners.ca/contact).
+Questions: [hello@sabia.work](mailto:hello@sabia.work) or [sabia.work/contact](https://sabia.work/contact).

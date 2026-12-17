@@ -2,24 +2,25 @@
 
 ## Names and identity
 
-Look up the provider's own names. For a new GitHub issue, use `github`, `issue` and `create`. For a push, use the remote commit SHA. A file delivered to the person has the source `host`.
+Look up the provider's own names. For a new GitHub issue, use `github`, `issue` and `create`. A file delivered to the person has the source `host`.
 
 Use the identity the finished work returned:
 
-- GitHub: the URL of the issue or pull request. A review or comment uses that URL too, with its own action.
-- Google Drive: the returned file ID or URL.
-- Linear: the returned issue identifier or URL.
+- GitHub: the URL of the issue or pull request. A review or comment uses that URL too, with its own action. A push uses the remote commit.
+- Google Drive: the returned file ID or URL, with its `scope_ref`.
+- Linear: the returned issue identifier or URL, with its `scope_ref`.
 
-Send a `scope_ref` only when the finished work itself shows which account it belongs to. One available account doesn't prove that it was the one used.
+A `scope_ref` names the account the work belongs to. Send one only when the finished work itself shows which account was used. One available account doesn't prove it. Without it, send `artifact: null`. For Google Drive, also put the file ID or URL in `artifact_hint`. For Linear, send no hint.
 
 ## Systems Sabia doesn't list
 
-Look up the system once by its own lowercase name, such as `acme_notes`. When the lookup is `available`, it can include two values to copy into the report:
+Look up the system once by its own lowercase name, such as `acme_notes`. When the lookup is `available`:
 
-- `report_as.source_system`, usually `other`, goes in `source_system`.
-- `artifact_hint_system`, the system's display name, goes in `artifact_hint`.
+- Use the names in `report_as`. Its `source_system` is usually `other`.
+- Send `artifact: null`, even when the work has a link.
+- Put the lookup's `artifact_hint_system` in `artifact_hint.system`, and what the finished work returned in `artifact_hint.object_id`, `artifact_hint.url` and `artifact_hint.title`.
 
-With no link or ID to identify the work, send `artifact: null` and an `artifact_hint` holding only what the finished work returned. If the lookup refuses the system, stop. Don't report it under another system's name.
+If the lookup refuses the system, stop. Don't report it under another system's name.
 
 ## Summaries
 
@@ -27,16 +28,20 @@ Add a summary only when the lookup shows `summary_reporting.state: enabled`. Wri
 
 ## Fixed values
 
-Keep every `usage` value, `usage_reference` and `interaction_handle` null.
+Keep every `usage` value, `usage_reference`, `context.session_handle` and `context.interaction_handle` null. A Claude session ID is not a `session_handle`.
 
-## When a response is lost
+## When a report doesn't go through
+
+If the response is lost:
 
 1. Call `get_artifact_report` with the same `event_id`.
 2. If Sabia has the report, it is finished.
 3. If Sabia doesn't have it, send the identical report once more with the same `event_id`.
-4. If that fails, tell the person it couldn't be confirmed. Never repeat the finished work to get a report through.
+4. If that fails, tell the person it couldn't be confirmed.
 
-If Sabia answers `update_pending`, it is being updated. Tell the person and try later with the same `event_id`.
+If Sabia answers `CONFIGURATION_CHANGED`, look the names up once more and send the report again with the same `event_id`. If it answers `REPORTING_UPDATE_PENDING`, Sabia is being updated: tell the person, who can ask again later.
+
+Never repeat the finished work to get a report through.
 
 ## Connection
 

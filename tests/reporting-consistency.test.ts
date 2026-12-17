@@ -86,7 +86,7 @@ describe('reporting instruction contract (static only)', () => {
   it('keeps one event ID per occurrence and replays only the identical report', async () => {
     const skill = await readFile('plugins/sabia/skills/report-artifact/SKILL.md', 'utf8');
     const details = await readFile('plugins/sabia/skills/report-artifact/reporting-details.md', 'utf8');
-    assert(skill.includes('Use one `event_id` for each piece of work'));
+    assert(skill.includes('Use a new `event_id` for each action, and the same one only when retrying that report'));
     assert(skill.includes('Use only links and IDs that the finished work returned'));
     assert(details.includes('Call `get_artifact_report` with the same `event_id`'));
     assert(details.includes('send the identical report once more with the same `event_id`'));
