@@ -1,14 +1,14 @@
 {
   "name": "sabia",
   "displayName": "Sabia",
-  "version": "0.9.3",
-  "description": "See what shipped, review a PR description, choose suggestions, and report completed work. Hook-free.",
+  "version": "0.9.4",
+  "description": "Record finished work in your team's Sabia workspace, see what shipped, and ask Sabia to review a piece of work. No hooks or scripts.",
   "author": {
     "name": "Sabia Partners",
-    "email": "hello@sabiapartners.ca",
-    "url": "https://sabiapartners.ca"
+    "email": "hello@sabia.work",
+    "url": "https://sabia.work"
   },
-  "homepage": "https://sabiapartners.ca",
+  "homepage": "https://sabia.work",
   "repository": "https://github.com/Sabia-Partners/sabia-claude-plugin",
   "license": "MIT",
   "keywords": [
@@ -17,9 +17,9 @@
     "reporting",
     "work"
   ],
-  "icon": "./icon.png",
-  "documentationUrl": "https://github.com/Sabia-Partners/sabia-claude-plugin#readme",
-  "supportUrl": "https://sabiapartners.ca/contact",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/Sabia-Partners/sabia-claude-plugin/blob/main/plugins/sabia/README.md",
+  "supportUrl": "https://sabia.work/contact",
   "privacyPolicyUrl": "https://app.sabia.work/privacy/claude-code",
-  "termsOfServiceUrl": "https://sabiapartners.ca/legal/terms"
+  "termsOfServiceUrl": "https://sabia.work/legal/terms"
 }

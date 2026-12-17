@@ -6,16 +6,15 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Sabia is AI Work Intelligence for teams. This plugin connects Claude Code to
-your team's Sabia workspace through **Output Reporting**: when Claude Code
-opens a pull request, files an issue or revises a document, it records that
-work in Sabia. Creating a document and later materially editing it produces two
-Outputs linked to one Artifact. A generated response or trace alone does not
-qualify.
+your team's Sabia workspace, so you can record finished work such as a pull
+request, an issue or a revised document, see what your team shipped, and have
+Sabia review a piece of work. Creating a document and later materially editing
+it are two Outputs linked to one Artifact.
 
 This plugin includes the Sabia connector and skills for reporting and reviews. It ships **no hooks and no
-local scripts**: nothing runs on your machine and nothing is read from it.
+local scripts**, so it runs no code on your machine.
 
-[Try “Check Sabia”, “What shipped this week?” and “Review this PR description”.](SETUP.md#try-sabia)
+[Try “Check Sabia”, “What shipped this week?” and “Ask Sabia to review this PR description”.](SETUP.md#try-sabia)
 
 ## Quick start
 
@@ -29,7 +28,7 @@ approve metadata sharing for your organization. Needs Claude Code 2.1.81 or
 later. For Claude on the web, Desktop and mobile, see
 [Connect Claude to Sabia](https://app.sabia.work/help/claude).
 
-You need a Sabia workspace. Talk to [Sabia Partners](https://sabiapartners.ca/contact)
+You need a Sabia workspace. Talk to [Sabia Partners](https://sabia.work/contact)
 if your team does not have one yet.
 
 ## The complete plugin: token usage and automatic capture
@@ -63,16 +62,17 @@ Revoking the device in Sabia makes Sabia refuse whatever is still sent.
 
 ## What leaves your machine
 
-Nothing is sent until you sign in through `/mcp`. After that, Claude sends
-Sabia what it reports through the connector's tools, and only that.
+None of your work is sent until you sign in through `/mcp`. After that, Claude
+sends reports, the text and files you have Sabia review or save, and the
+questions you ask about recorded work. All of it goes to `app.sabia.work`. The
+[plugin's README](plugins/sabia/README.md#what-is-sent-and-where) lists each item.
 
-| Action | Data sent to Sabia |
-| --- | --- |
-| Report completed work | The action, short title, Artifact type, provider identifiers and available evidence references. |
-| Review a passage you select | The selected text, title, source URL when available, and your review goal. Sabia saves the text in your Organization so you can open the reviewed version. |
+The plugin's skills act when you ask. Sabia's server also asks Claude to report
+work it finishes, so Claude may report without being asked once you are connected.
+[How to stop that](plugins/sabia/README.md#what-can-happen-without-asking).
 
-Titles and references can still contain sensitive information, so review what
-Claude reports the same way you would review a commit message. The
+Titles, links and reviewed text can contain sensitive information, so check what
+Claude sends the same way you would review a commit message. The
 [privacy notice](https://app.sabia.work/privacy/claude-code) covers what Sabia
 keeps and for how long.
 
@@ -81,7 +81,8 @@ keeps and for how long.
 | Piece | What it does |
 | --- | --- |
 | [`plugins/sabia/.mcp.json`](plugins/sabia/.mcp.json) | Bundles Sabia's hosted MCP server as `sabia-artifacts`. It is HTTP with OAuth, and nothing runs locally. |
-| [`plugins/sabia/skills/report-artifact`](plugins/sabia/skills/report-artifact/SKILL.md) | Tells Claude when a completed create, update, send, publish or deliver is worth reporting, and how to report it. |
+| [`plugins/sabia/skills/report-artifact`](plugins/sabia/skills/report-artifact/SKILL.md) | Records finished work in Sabia when you ask, and says what a report may contain. |
+| [`plugins/sabia/skills/review-work`](plugins/sabia/skills/review-work/SKILL.md) | Checks the connection, lists recent work and runs the reviews you ask for. |
 | [`cowork-cloud/`](cowork-cloud/README.md) | A separate, opt-in plugin for Cowork in the cloud (below). It is not part of `sabia`. |
 | [`scripts/cowork-hook-matcher.mjs`](scripts/cowork-hook-matcher.mjs) | A maintainer tool, never run by the plugin: builds the `sabia-cowork-cloud` hook's matcher from `contracts/connector-hook/cowork-mutations.json`; `--write` updates `cowork-cloud/hooks/hooks.json`. |
 
@@ -190,7 +191,9 @@ server's URL makes every user sign in again.
 
 The listed plugin is the `plugins/sabia` folder, and that folder is what Claude's plugin
 directory reads. Keep only Markdown, JSON, the license and the icon in it: the directory refuses
-scripts, tests and package files from organizations it has not verified.
+scripts, tests and package files from organizations it has not verified. Its skills must act on the
+person's request and carry their own rules: the directory bars skills that call an outside service
+unasked or follow instructions a server returns.
 
 To release, raise the version in `plugins/sabia/.claude-plugin/plugin.json` and
 `package.json`, then tag `vX.Y.Z`. The release workflow runs the checks and
@@ -203,6 +206,6 @@ live in [Sabia-Partners/sabia-claude-desktop](https://github.com/Sabia-Partners/
 ## Security and license
 
 Report vulnerabilities privately. [SECURITY.md](SECURITY.md) explains how.
-Support: [sabiapartners.ca/contact](https://sabiapartners.ca/contact) or
-[hello@sabiapartners.ca](mailto:hello@sabiapartners.ca). Released under the
+Support: [sabia.work/contact](https://sabia.work/contact) or
+[hello@sabia.work](mailto:hello@sabia.work). Released under the
 [MIT License](LICENSE).
