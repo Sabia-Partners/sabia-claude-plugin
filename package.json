@@ -10,7 +10,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "check": "node --check scripts/cowork-hook-matcher.mjs"
+    "check": "node --check scripts/cowork-hook-matcher.mjs && sh -n guard/scripts/guard.sh"
   },
   "devDependencies": {
     "vitest": "4.1.10"

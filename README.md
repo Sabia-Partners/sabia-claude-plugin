@@ -84,6 +84,7 @@ keeps and for how long.
 | [`plugins/sabia/skills/report-artifact`](plugins/sabia/skills/report-artifact/SKILL.md) | Records finished work in Sabia when you ask, and says what a report may contain. |
 | [`plugins/sabia/skills/review-work`](plugins/sabia/skills/review-work/SKILL.md) | Checks the connection, lists recent work and runs the reviews you ask for. |
 | [`cowork-cloud/`](cowork-cloud/README.md) | A separate, opt-in plugin for Cowork in the cloud (below). It is not part of `sabia`. |
+| [`guard/`](guard/README.md) | A separate plugin, `sabia-guard`, for Claude Code agents with their own Sabia key: it refuses their tool calls once your team stops them in Sabia. It is not part of `sabia`. |
 | [`scripts/cowork-hook-matcher.mjs`](scripts/cowork-hook-matcher.mjs) | A maintainer tool, never run by the plugin: builds the `sabia-cowork-cloud` hook's matcher from `contracts/connector-hook/cowork-mutations.json`; `--write` updates `cowork-cloud/hooks/hooks.json`. |
 
 ## Cloud sessions
@@ -160,8 +161,9 @@ pnpm check
 pnpm test
 ```
 
-The tests pin the plugin manifest, the reporting skill, the reporting contract
-and the Cowork cloud capture hook. New reports follow the v3 contract that
+The tests pin the plugin manifest, the reporting skill, the reporting contract,
+the Cowork cloud capture hook and the Sabia guard. To try the guard against another
+Sabia, set `SABIA_URL` to its address (https, or `http://localhost`). New reports follow the v3 contract that
 `get_reporting_contract` returns; the earlier v2 contract, kept for receipt
 recovery, is pinned in [`contracts/v2`](contracts/v2/README.md). The native usage
 scripts, the report binding, the connector hook and their contracts live on the

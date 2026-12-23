@@ -1,0 +1,14 @@
+{
+  "name": "sabia-guard",
+  "displayName": "Sabia guard",
+  "version": "0.1.0",
+  "description": "Stops a Claude Code agent at its next tool call once your team stops it in Sabia. Asks Sabia before each tool call and sends nothing about the call.",
+  "author": {
+    "name": "Sabia Partners",
+    "email": "hello@sabia.work",
+    "url": "https://sabia.work"
+  },
+  "homepage": "https://sabia.work",
+  "repository": "https://github.com/Sabia-Partners/sabia-claude-plugin",
+  "license": "MIT"
+}
