@@ -20,6 +20,11 @@
       "name": "sabia-cowork-cloud",
       "source": "./cowork-cloud",
       "description": "Review work in Cowork. Optional cloud capture sends connector writes, including full input and reply, to Sabia."
+    },
+    {
+      "name": "sabia-guard",
+      "source": "./guard",
+      "description": "Stops a Claude Code agent at its next tool call once your team stops it in Sabia. For agents with their own Sabia key. Runs one local script before each tool call."
     }
   ]
 }

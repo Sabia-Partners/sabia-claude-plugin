@@ -1,5 +1,10 @@
 # Changelog
 
+## sabia-guard 0.1.0
+
+- **New, separate plugin: the Sabia guard.** It stops a Claude Code agent at its next tool call once an owner or admin stops that agent in Sabia. For agents that run with their own Sabia key (`SABIA_AGENT_KEY`); without a key it does nothing. It sends the key and nothing about the tool call. If Sabia cannot be reached, a stopped agent stays stopped and any other goes ahead with a warning, unless `SABIA_GUARD_STRICT=1`. Install it with `claude plugin install sabia-guard@sabia`. Pairs with Stop and Resume in dashboard-langfuse.
+- The listed `sabia` plugin is unchanged and still ships no hooks.
+
 ## 0.9.4
 
 - **The listed plugin's skills act when the person asks, and carry all their own rules.** Claude's plugin directory refused 0.9.1 to 0.9.3 for behavior it allows only after a person has looked at it, such as sending data elsewhere or fetching instructions from a server. The `report-artifact` skill no longer applies itself to work nobody asked to report, and neither skill tells Claude to follow guidance returned by Sabia: names and status values from the server are data. Reports reach Sabia the same way, and Sabia's server still asks Claude to report finished work once someone has signed in, which the plugin's README now says.

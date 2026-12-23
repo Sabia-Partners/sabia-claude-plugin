@@ -12,6 +12,7 @@ describe("report contract", () => {
     expect(marketplace.plugins).toEqual([
       expect.objectContaining({ name: "sabia", source: "./plugins/sabia" }),
       expect.objectContaining({ name: "sabia-cowork-cloud", source: "./cowork-cloud" }),
+      expect.objectContaining({ name: "sabia-guard", source: "./guard" }),
     ]);
     expect(marketplace.renames).toEqual({ "sabia-claude-code-otel": "sabia" });
     const plugin = JSON.parse(await readFile("plugins/sabia/.claude-plugin/plugin.json", "utf8"));
