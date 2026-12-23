@@ -16,7 +16,7 @@ either without the other.
 Use it where Claude Code runs as an agent: in CI, on a server, or on a schedule.
 
 1. In Sabia, an owner or admin adds the agent as a custom app under
-   **Settings → Connections → AI Applications**, names its owner, and creates a key.
+   **Settings → Advanced → Custom Apps**, names its owner, and creates a key.
    With an owner it is listed under **Agents**, where Stop is.
 2. Where the agent runs, set `SABIA_AGENT_KEY` to that key, from your secret store.
 3. Install the guard there:
