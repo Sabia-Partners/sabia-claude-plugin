@@ -1,5 +1,8 @@
 # Sabia guard
 
+**Not available now.** Stop is off in Sabia, so the guard has nothing to act on and
+the marketplace does not list it. The code stays here so both can be turned back on.
+
 Stops a Claude Code agent when your team stops it in Sabia.
 
 Before each tool call, the guard asks Sabia whether an owner or admin stopped

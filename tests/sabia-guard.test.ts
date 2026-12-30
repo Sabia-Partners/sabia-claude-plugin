@@ -172,6 +172,12 @@ describe("Sabia guard plugin", () => {
     expect(seconds).toBeLessThan(10);
   });
 
+  it("is not listed while Stop is off in Sabia", async () => {
+    const { plugins } = await json(".claude-plugin/marketplace.json");
+    expect(plugins.map((entry: { name: string }) => entry.name)).not.toContain("sabia-guard");
+    expect(await readFile(join(root, "guard/README.md"), "utf8")).toContain("Not available now.");
+  });
+
   it("is its own plugin, and says what it does and does not do", async () => {
     const plugin = await json("guard/.claude-plugin/plugin.json");
     expect(plugin.name).toBe("sabia-guard");
