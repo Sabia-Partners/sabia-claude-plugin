@@ -1,5 +1,10 @@
 # Changelog
 
+## Sabia guard unlisted
+
+- **The marketplace no longer lists `sabia-guard`.** Stop is off in Sabia, so the guard has nothing to act on. An installed guard never refuses a call for a stop while no agent is stopped, and `claude plugin uninstall sabia-guard@sabia` removes it. Its code stays in `guard/`.
+- `sabia` and `sabia-cowork-cloud` are unchanged.
+
 ## sabia-guard 0.1.0
 
 - **New, separate plugin: the Sabia guard.** It stops a Claude Code agent at its next tool call once an owner or admin stops that agent in Sabia. For agents that run with their own Sabia key (`SABIA_AGENT_KEY`); without a key it does nothing. It sends the key and nothing about the tool call. If Sabia cannot be reached, a stopped agent stays stopped and any other goes ahead with a warning, unless `SABIA_GUARD_STRICT=1`. Install it with `claude plugin install sabia-guard@sabia`. Pairs with Stop and Resume in dashboard-langfuse.

@@ -84,7 +84,7 @@ keeps and for how long.
 | [`plugins/sabia/skills/report-artifact`](plugins/sabia/skills/report-artifact/SKILL.md) | Records finished work in Sabia when you ask, and says what a report may contain. |
 | [`plugins/sabia/skills/review-work`](plugins/sabia/skills/review-work/SKILL.md) | Checks the connection, lists recent work and runs the reviews you ask for. |
 | [`cowork-cloud/`](cowork-cloud/README.md) | A separate, opt-in plugin for Cowork in the cloud (below). It is not part of `sabia`. |
-| [`guard/`](guard/README.md) | A separate plugin, `sabia-guard`, for Claude Code agents with their own Sabia key: it refuses their tool calls once your team stops them in Sabia. It is not part of `sabia`. |
+| [`guard/`](guard/README.md) | A separate plugin, `sabia-guard`, for Claude Code agents with their own Sabia key: it refuses their tool calls once your team stops them in Sabia. Not listed in the marketplace now, because Stop is off in Sabia. |
 | [`scripts/cowork-hook-matcher.mjs`](scripts/cowork-hook-matcher.mjs) | A maintainer tool, never run by the plugin: builds the `sabia-cowork-cloud` hook's matcher from `contracts/connector-hook/cowork-mutations.json`; `--write` updates `cowork-cloud/hooks/hooks.json`. |
 
 ## Cloud sessions
